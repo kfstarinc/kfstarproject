@@ -8,35 +8,44 @@ interface SendEmailResult {
 }
 
 function createTransporter(settings: AlertSettings) {
-  const smtpHost = process.env.SMTP_HOST;
-  const smtpPort = Number(process.env.SMTP_PORT || 587);
-  const smtpUser = process.env.SMTP_USER || process.env.GMAIL_USER;
-  const smtpPass =
-    process.env.SMTP_PASS ||
-    process.env.GMAIL_APP_PASSWORD ||
-    settings.gmailAppPassword;
+  const smtpHost = process.env.SMTP_HOST || settings.smtpHost?.trim();
+  const smtpPort = Number(
+    process.env.SMTP_PORT || settings.smtpPort || 587
+  );
+  const smtpUser =
+    process.env.SMTP_USER ||
+    process.env.GMAIL_USER ||
+    settings.smtpUser?.trim();
+  const customSmtpPass = process.env.SMTP_PASS || settings.smtpPass?.trim();
 
-  if (smtpHost && smtpUser && smtpPass) {
+  if (smtpHost && smtpUser && customSmtpPass) {
     return {
-      provider: `SMTP (${smtpHost})`,
+      provider: `SMTP (${smtpHost}:${smtpPort})`,
       from: smtpUser,
       transporter: nodemailer.createTransport({
         host: smtpHost,
         port: smtpPort,
         secure: smtpPort === 465,
-        auth: { user: smtpUser, pass: smtpPass },
+        auth: { user: smtpUser, pass: customSmtpPass },
       }),
     };
   }
 
-  const gmailUser = smtpUser || settings.ownerEmail;
-  if (gmailUser && smtpPass) {
+  const rawGmailPass =
+    process.env.GMAIL_APP_PASSWORD || settings.gmailAppPassword || "";
+  const gmailPass = rawGmailPass.replace(/\s+/g, "").trim();
+  const gmailUser =
+    process.env.GMAIL_USER ||
+    settings.smtpUser?.trim() ||
+    settings.ownerEmail?.trim();
+
+  if (gmailUser && gmailPass) {
     return {
       provider: "Gmail SMTP",
       from: gmailUser,
       transporter: nodemailer.createTransport({
         service: "gmail",
-        auth: { user: gmailUser, pass: smtpPass },
+        auth: { user: gmailUser, pass: gmailPass },
       }),
     };
   }
@@ -61,7 +70,7 @@ export async function sendOwnerEmail({
   if (!config) {
     return {
       sent: false,
-      error: "No SMTP or Gmail App Password configured yet.",
+      error: "No Gmail App Password or SMTP credentials configured yet.",
     };
   }
 
@@ -75,9 +84,14 @@ export async function sendOwnerEmail({
     });
     return { sent: true, provider: config.provider };
   } catch (err) {
+    const rawMsg =
+      err instanceof Error ? err.message : "Email delivery failed";
+    const friendly = rawMsg.includes("535") || rawMsg.includes("BadCredentials")
+      ? "Gmail rejected the password (535 BadCredentials). Make sure 2-Step Verification is ON and use a 16-character Google App Password (not your regular Gmail password)."
+      : rawMsg;
     return {
       sent: false,
-      error: err instanceof Error ? err.message : "Email delivery failed",
+      error: friendly,
     };
   }
 }
@@ -147,5 +161,5 @@ export async function dispatchLoginAlert({
   if (emailRes.sent && webhookSent) return "Email + Webhook Alert Sent";
   if (emailRes.sent) return `Email Alert Sent to ${settings.ownerEmail}`;
   if (webhookSent) return "Webhook Alert Sent";
-  return "Alert Logged (Configure Gmail App Password or Webhook for external delivery)";
+  return `Email Not Sent (${emailRes.error || "SMTP error"})`;
 }

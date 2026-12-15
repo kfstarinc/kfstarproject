@@ -74,8 +74,9 @@ export function SiteFooter() {
             <div className="mt-5 rounded-lg bg-white/5 p-3 text-xs text-slate-300 border border-white/10">
               <p className="font-semibold text-white">Headquartered in Elmont, NY</p>
               <p className="mt-1 text-slate-400">
-                Serving Town of Hempstead, Nassau County, Suffolk County &amp; all 5
-                NYC Boroughs.
+                Serving Long Island (Nassau &amp; Suffolk), Queens &amp; NYC, Hudson
+                Valley (Orange &amp; Dutchess), and Capital Region (Albany, Saratoga
+                &amp; Schenectady Counties).
               </p>
             </div>
           </div>

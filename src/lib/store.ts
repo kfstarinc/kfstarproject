@@ -41,6 +41,10 @@ async function ensureStore(): Promise<StoreData> {
         ownerEmail:
           parsed.alertSettings?.ownerEmail?.trim() || DEFAULT_OWNER_EMAIL,
         gmailAppPassword: parsed.alertSettings?.gmailAppPassword || "",
+        smtpHost: parsed.alertSettings?.smtpHost || "",
+        smtpPort: parsed.alertSettings?.smtpPort || 587,
+        smtpUser: parsed.alertSettings?.smtpUser || "",
+        smtpPass: parsed.alertSettings?.smtpPass || "",
         webhookUrl: parsed.alertSettings?.webhookUrl || "",
         alertsEnabled:
           typeof parsed.alertSettings?.alertsEnabled === "boolean"
@@ -159,8 +163,24 @@ export async function updateAlertSettings(
     ownerEmail: updates.ownerEmail?.trim() || current.ownerEmail,
     gmailAppPassword:
       updates.gmailAppPassword !== undefined
-        ? updates.gmailAppPassword.trim()
+        ? updates.gmailAppPassword.replace(/\s+/g, "").trim()
         : current.gmailAppPassword,
+    smtpHost:
+      updates.smtpHost !== undefined
+        ? updates.smtpHost.trim()
+        : current.smtpHost,
+    smtpPort:
+      typeof updates.smtpPort === "number" && updates.smtpPort > 0
+        ? updates.smtpPort
+        : current.smtpPort || 587,
+    smtpUser:
+      updates.smtpUser !== undefined
+        ? updates.smtpUser.trim()
+        : current.smtpUser,
+    smtpPass:
+      updates.smtpPass !== undefined
+        ? updates.smtpPass.trim()
+        : current.smtpPass,
     webhookUrl:
       updates.webhookUrl !== undefined
         ? updates.webhookUrl.trim()

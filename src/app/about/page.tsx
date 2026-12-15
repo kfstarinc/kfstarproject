@@ -69,23 +69,32 @@ export default function AboutPage() {
                 real estate brokerage expertise in one unified firm.
               </p>
 
-              <div className="grid grid-cols-2 gap-4 pt-3">
+              <div className="grid gap-4 pt-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  <p className="font-serif-brand text-2xl font-extrabold text-[#1E327C]">
+                  <p className="font-serif-brand text-xl font-extrabold text-[#1E327C]">
                     Nassau &amp; Suffolk
                   </p>
                   <p className="mt-1 text-xs font-medium text-slate-600">
-                    Deep permitting mastery across Town of Hempstead, North Hempstead,
-                    Oyster Bay &amp; Suffolk townships.
+                    Town of Hempstead, North Hempstead, Oyster Bay &amp; Suffolk
+                    custom builds and dormers.
                   </p>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  <p className="font-serif-brand text-2xl font-extrabold text-[#1E327C]">
+                  <p className="font-serif-brand text-xl font-extrabold text-[#1E327C]">
                     Queens &amp; NYC
                   </p>
                   <p className="mt-1 text-xs font-medium text-slate-600">
                     NYC DOB new-building, multi-family conversions, and high-yield
                     investment developments.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <p className="font-serif-brand text-xl font-extrabold text-[#1E327C]">
+                    Hudson Valley &amp; Capital Region
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-slate-600">
+                    Orange, Dutchess, Albany, Saratoga &amp; Schenectady Counties
+                    construction &amp; real estate.
                   </p>
                 </div>
               </div>

@@ -51,7 +51,7 @@ export default function ServicesHubPage() {
               </h2>
             </div>
             <span className="text-xs font-semibold text-slate-500">
-              Nassau County • Suffolk County • Queens &amp; NYC
+              Long Island • NYC • Orange • Dutchess • Albany • Saratoga • Schenectady
             </span>
           </div>
 

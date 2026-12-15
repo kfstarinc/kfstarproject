@@ -206,12 +206,12 @@ export function LeadForm({
           />
         </div>
         <div>
-          <label className={labelClass}>Property Location / Neighborhood</label>
+          <label className={labelClass}>Property Location / County</label>
           <input
             type="text"
             value={propertyLocation}
             onChange={(e) => setPropertyLocation(e.target.value)}
-            placeholder="Elmont, Valley Stream, Garden City..."
+            placeholder="Elmont, Nassau, Queens, Albany, Saratoga, Orange, Dutchess..."
             className={inputClass}
           />
         </div>

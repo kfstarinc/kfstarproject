@@ -57,14 +57,23 @@ export async function POST(req: NextRequest) {
         settings,
       });
 
+      if (!emailResult.sent) {
+        return NextResponse.json(
+          {
+            sent: false,
+            error:
+              emailResult.error ||
+              "Unable to send verification email. Sign in with your Owner Password to check Security Settings.",
+          },
+          { status: 502 }
+        );
+      }
+
       return NextResponse.json({
         sent: true,
-        emailSent: emailResult.sent,
+        emailSent: true,
         ownerEmail: issued.ownerEmail,
-        deliveryNote: emailResult.sent
-          ? `Verification code emailed to ${issued.ownerEmail}.`
-          : `SMTP not configured yet — use local verification code below (add Gmail App Password in Security settings for real email delivery).`,
-        devCode: emailResult.sent ? undefined : issued.code,
+        deliveryNote: `A 6-digit verification code has been emailed to ${issued.ownerEmail}.`,
       });
     }
 

@@ -128,6 +128,22 @@ export default function ContactPage() {
                   <ShieldCheck className="h-4 w-4 text-[#FACC15]" />
                   <span>{BRAND.licenseNote}</span>
                 </div>
+
+                <div className="mt-5 border-t border-white/15 pt-4">
+                  <p className="text-[11px] font-bold tracking-wider text-[#FACC15] uppercase">
+                    Service Areas Across New York
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {BRAND.serviceAreas.map((area) => (
+                      <span
+                        key={area}
+                        className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-medium text-slate-100"
+                      >
+                        {area}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               {/* Google Map Embed */}

@@ -96,6 +96,10 @@ export interface LoginAlert {
 export interface AlertSettings {
   ownerEmail: string;
   gmailAppPassword?: string;
+  smtpHost?: string;
+  smtpPort?: number;
+  smtpUser?: string;
+  smtpPass?: string;
   webhookUrl?: string;
   alertsEnabled: boolean;
 }

@@ -1,0 +1,20 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/out/
+
+# Environment variables
+.env
+.env*.local
+
+# Runtime persistent data (projects, leads, owner password & sessions)
+/data/store.json
+
+# Logs & OS & Archives
+*.log
+*.zip
+/kfstarproject-hostinger/
+.DS_Store
+Thumbs.db

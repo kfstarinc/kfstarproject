@@ -39,8 +39,8 @@ const CREDENTIALS = [
   },
   {
     icon: MapPin,
-    title: "Elmont & Long Island Specialists",
-    desc: "Deep expertise across Nassau, Suffolk & Queens zoning codes.",
+    title: "Long Island, NYC & Upstate NY",
+    desc: "Nassau, Suffolk, Queens, Orange, Dutchess, Albany, Saratoga & Schenectady.",
   },
   {
     icon: KeyRound,
@@ -232,12 +232,13 @@ export default async function HomePage() {
                   />
                 </div>
                 <div className="mt-6 rounded-2xl border border-[#FACC15]/40 bg-[#1E327C] p-6 flex flex-col justify-center transition duration-300 hover:border-[#FACC15]">
-                  <p className="font-serif-brand text-3xl font-extrabold text-[#FACC15]">
-                    Nassau, Suffolk &amp; NYC
+                  <p className="font-serif-brand text-2xl font-extrabold text-[#FACC15] sm:text-3xl">
+                    Long Island, NYC &amp; Upstate NY
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-slate-200">
-                    Headquartered at {BRAND.address}. Serving homeowners, buyers, sellers &amp;
-                    real estate investors across Long Island and Queens.
+                    Headquartered at {BRAND.address}. Serving Nassau, Suffolk,
+                    Queens, Orange, Dutchess, Albany, Saratoga &amp; Schenectady
+                    Counties.
                   </p>
                 </div>
               </div>

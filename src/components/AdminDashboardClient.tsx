@@ -147,7 +147,6 @@ export function AdminDashboardClient() {
   const [emailOtpCode, setEmailOtpCode] = useState("");
   const [otpStep, setOtpStep] = useState<"request" | "verify">("request");
   const [otpDeliveryInfo, setOtpDeliveryInfo] = useState("");
-  const [otpDevCode, setOtpDevCode] = useState("");
 
   const [authToken, setAuthToken] = useState<string | null>(null);
   const [authError, setAuthError] = useState("");
@@ -175,9 +174,19 @@ export function AdminDashboardClient() {
   const [ownerEmailSetting, setOwnerEmailSetting] = useState<string>(BRAND.email);
   const [gmailAppPassword, setGmailAppPassword] = useState("");
   const [hasGmailAppPassword, setHasGmailAppPassword] = useState(false);
+  const [smtpHostSetting, setSmtpHostSetting] = useState("");
+  const [smtpPortSetting, setSmtpPortSetting] = useState("587");
+  const [smtpUserSetting, setSmtpUserSetting] = useState("");
+  const [smtpPassSetting, setSmtpPassSetting] = useState("");
+  const [hasSmtpPass, setHasSmtpPass] = useState(false);
   const [webhookUrlSetting, setWebhookUrlSetting] = useState("");
   const [alertsEnabledSetting, setAlertsEnabledSetting] = useState(true);
   const [savingSecurity, setSavingSecurity] = useState(false);
+  const [testingEmail, setTestingEmail] = useState(false);
+  const [testEmailResult, setTestEmailResult] = useState<{
+    ok: boolean;
+    message: string;
+  } | null>(null);
 
   // Add Project Form state
   const [addForm, setAddForm] = useState<ProjectFormState>(EMPTY_FORM);
@@ -225,6 +234,10 @@ export function AdminDashboardClient() {
         if (sData.settings) {
           setOwnerEmailSetting(sData.settings.ownerEmail || BRAND.email);
           setHasGmailAppPassword(Boolean(sData.settings.hasGmailAppPassword));
+          setSmtpHostSetting(sData.settings.smtpHost || "");
+          setSmtpPortSetting(String(sData.settings.smtpPort || 587));
+          setSmtpUserSetting(sData.settings.smtpUser || "");
+          setHasSmtpPass(Boolean(sData.settings.hasSmtpPass));
           setWebhookUrlSetting(sData.settings.webhookUrl || "");
           setAlertsEnabledSetting(Boolean(sData.settings.alertsEnabled));
         }
@@ -277,7 +290,6 @@ export function AdminDashboardClient() {
     e.preventDefault();
     setAuthError("");
     setOtpDeliveryInfo("");
-    setOtpDevCode("");
     setAuthLoading(true);
     try {
       const res = await fetch("/api/admin/email-login", {
@@ -292,9 +304,6 @@ export function AdminDashboardClient() {
       }
       setOtpStep("verify");
       setOtpDeliveryInfo(data.deliveryNote || "Verification code sent.");
-      if (data.devCode) {
-        setOtpDevCode(data.devCode);
-      }
     } catch {
       setAuthError("Unable to request verification code.");
     } finally {
@@ -325,7 +334,6 @@ export function AdminDashboardClient() {
       setAuthToken(data.token);
       setEmailOtpCode("");
       setOtpStep("request");
-      setOtpDevCode("");
       if (data.loginAlert) {
         setLatestAlert(data.loginAlert);
         showToast("Login Alert Triggered: " + data.loginAlert.message);
@@ -385,6 +393,7 @@ export function AdminDashboardClient() {
     e.preventDefault();
     if (!authToken) return;
     setSavingSecurity(true);
+    setTestEmailResult(null);
     try {
       const res = await fetch("/api/admin/security", {
         method: "PATCH",
@@ -395,6 +404,10 @@ export function AdminDashboardClient() {
         body: JSON.stringify({
           ownerEmail: ownerEmailSetting,
           gmailAppPassword: gmailAppPassword.trim() || undefined,
+          smtpHost: smtpHostSetting,
+          smtpPort: Number(smtpPortSetting) || 587,
+          smtpUser: smtpUserSetting,
+          smtpPass: smtpPassSetting.trim() || undefined,
           webhookUrl: webhookUrlSetting,
           alertsEnabled: alertsEnabledSetting,
         }),
@@ -402,11 +415,45 @@ export function AdminDashboardClient() {
       if (res.ok) {
         const data = await res.json();
         setHasGmailAppPassword(Boolean(data.settings?.hasGmailAppPassword));
+        setHasSmtpPass(Boolean(data.settings?.hasSmtpPass));
         setGmailAppPassword("");
+        setSmtpPassSetting("");
         showToast("Email login & login alert settings saved!");
       }
     } finally {
       setSavingSecurity(false);
+    }
+  }
+
+  async function handleSendTestEmail() {
+    if (!authToken) return;
+    setTestingEmail(true);
+    setTestEmailResult(null);
+    try {
+      const res = await fetch("/api/admin/security", {
+        method: "POST",
+        headers: { "x-admin-token": authToken },
+      });
+      const data = await res.json();
+      if (!res.ok || !data.sent) {
+        setTestEmailResult({
+          ok: false,
+          message: data.error || "Test email failed.",
+        });
+        return;
+      }
+      setTestEmailResult({
+        ok: true,
+        message: data.message || "Test email sent successfully!",
+      });
+      showToast("Test email delivered!");
+    } catch {
+      setTestEmailResult({
+        ok: false,
+        message: "Network error sending test email.",
+      });
+    } finally {
+      setTestingEmail(false);
     }
   }
 
@@ -761,14 +808,6 @@ export function AdminDashboardClient() {
               {otpDeliveryInfo && (
                 <div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs text-[#1E327C]">
                   <p className="font-bold">{otpDeliveryInfo}</p>
-                  {otpDevCode && (
-                    <p className="mt-1.5">
-                      Verification Code:{" "}
-                      <strong className="rounded bg-[#1E327C] px-2 py-0.5 text-sm tracking-widest text-[#FACC15]">
-                        {otpDevCode}
-                      </strong>
-                    </p>
-                  )}
                 </div>
               )}
 
@@ -804,7 +843,6 @@ export function AdminDashboardClient() {
                 onClick={() => {
                   setOtpStep("request");
                   setEmailOtpCode("");
-                  setOtpDevCode("");
                 }}
                 className="w-full text-center text-xs font-semibold text-slate-500 hover:text-[#1E327C]"
               >
@@ -1618,7 +1656,7 @@ export function AdminDashboardClient() {
                     <div>
                       <label className="mb-1.5 block text-xs font-bold uppercase text-slate-700">
                         Gmail App Password{" "}
-                        {hasGmailAppPassword ? "(Configured ✓)" : "(Optional for real SMTP emails)"}
+                        {hasGmailAppPassword ? "(Saved ✓)" : "(Required for Gmail SMTP)"}
                       </label>
                       <input
                         type="password"
@@ -1626,15 +1664,56 @@ export function AdminDashboardClient() {
                         onChange={(e) => setGmailAppPassword(e.target.value)}
                         placeholder={
                           hasGmailAppPassword
-                            ? "Leave blank to keep saved App Password"
-                            : "16-character Gmail App Password"
+                            ? "Enter new 16-char App Password to replace"
+                            : "16-character Google App Password"
                         }
                         className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#1E327C]"
                       />
                       <p className="mt-1 text-[11px] text-slate-500">
-                        Enables automatic emailing of 6-digit login codes and login
-                        alert messages straight to {ownerEmailSetting}.
+                        Must be a <strong>16-character Google App Password</strong>{" "}
+                        (not your regular Gmail login password).
                       </p>
+                    </div>
+
+                    {/* Optional Custom / Hostinger SMTP */}
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+                      <p className="text-xs font-extrabold uppercase text-[#1E327C]">
+                        Or Use Custom / Hostinger SMTP (Optional)
+                      </p>
+                      <div className="grid grid-cols-3 gap-2">
+                        <input
+                          type="text"
+                          value={smtpHostSetting}
+                          onChange={(e) => setSmtpHostSetting(e.target.value)}
+                          placeholder="smtp.hostinger.com"
+                          className="col-span-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-[#1E327C]"
+                        />
+                        <input
+                          type="number"
+                          value={smtpPortSetting}
+                          onChange={(e) => setSmtpPortSetting(e.target.value)}
+                          placeholder="465"
+                          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-[#1E327C]"
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={smtpUserSetting}
+                          onChange={(e) => setSmtpUserSetting(e.target.value)}
+                          placeholder="SMTP Username / Email"
+                          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-[#1E327C]"
+                        />
+                        <input
+                          type="password"
+                          value={smtpPassSetting}
+                          onChange={(e) => setSmtpPassSetting(e.target.value)}
+                          placeholder={
+                            hasSmtpPass ? "Saved ✓ (leave blank)" : "SMTP Password"
+                          }
+                          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-[#1E327C]"
+                        />
+                      </div>
                     </div>
 
                     <div>
@@ -1661,9 +1740,35 @@ export function AdminDashboardClient() {
                       />
                       <span>Send automatic alert message on every Owner Portal login</span>
                     </label>
+
+                    {testEmailResult && (
+                      <div
+                        className={`rounded-xl border px-4 py-3 text-xs font-bold ${
+                          testEmailResult.ok
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                            : "border-red-200 bg-red-50 text-red-700"
+                        }`}
+                      >
+                        {testEmailResult.message}
+                      </div>
+                    )}
                   </div>
 
-                  <div className="mt-6 flex justify-end">
+                  <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
+                    <button
+                      type="button"
+                      disabled={testingEmail}
+                      onClick={handleSendTestEmail}
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#1E327C] bg-white px-5 py-3 text-sm font-extrabold text-[#1E327C] hover:bg-slate-50"
+                    >
+                      {testingEmail ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Mail className="h-4 w-4" />
+                      )}
+                      <span>Send Test Email</span>
+                    </button>
+
                     <button
                       type="submit"
                       disabled={savingSecurity}
