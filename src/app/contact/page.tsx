@@ -1,0 +1,162 @@
+import type { Metadata } from "next";
+import {
+  Clock,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
+import { BRAND } from "@/lib/brand";
+import { LeadForm } from "@/components/LeadForm";
+
+export const metadata: Metadata = {
+  title: "Contact & Free Estimate — 1777 Dutch Broadway, Elmont, NY 11003",
+  description:
+    "Contact K&F STAR INC for a free custom home construction estimate, remodeling quote, or real estate buying, selling & investment consultation in Elmont, Long Island & NYC. Call +1.347.421.9125.",
+};
+
+export default function ContactPage() {
+  return (
+    <div>
+      {/* Header */}
+      <section className="bg-[#0F172A] py-16 text-white sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <span className="inline-block rounded-full bg-[#FACC15] px-3.5 py-1 text-xs font-black tracking-widest text-[#0F172A] uppercase">
+            Free Estimate &amp; Real Estate Desk
+          </span>
+          <h1 className="mt-4 font-serif-brand text-3xl font-extrabold sm:text-5xl">
+            Contact {BRAND.name}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-slate-300 sm:text-lg">
+            Whether you are breaking ground on a new custom home, planning a
+            second-story dormer, or ready to{" "}
+            <strong className="text-[#FACC15]">BUY, SELL &amp; INVEST</strong> in Long
+            Island &amp; NYC, our team responds quickly with clear answers.
+          </p>
+        </div>
+      </section>
+
+      {/* Main Grid */}
+      <section id="estimate-form" className="bg-slate-50 py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12">
+            {/* Office Card & Map */}
+            <div className="space-y-6 lg:col-span-5">
+              <div className="rounded-2xl border border-[#1E327C]/20 bg-[#1E327C] p-7 text-white shadow-xl">
+                <span className="rounded bg-[#FACC15] px-2.5 py-1 text-[11px] font-black tracking-wider text-[#0F172A] uppercase">
+                  Elmont Headquarters
+                </span>
+                <h2 className="mt-4 font-serif-brand text-2xl font-extrabold">
+                  {BRAND.name}
+                </h2>
+                <p className="text-xs font-bold tracking-widest text-slate-200 uppercase">
+                  {BRAND.subtitle}
+                </p>
+
+                <div className="mt-6 space-y-4 text-sm">
+                  <a
+                    href={BRAND.mapsHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3 rounded-xl bg-white/10 p-3.5 transition hover:bg-white/15"
+                  >
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#FACC15]" />
+                    <div>
+                      <p className="text-xs font-bold text-[#FACC15] uppercase">
+                        Office Address
+                      </p>
+                      <p className="font-semibold text-white">{BRAND.address}</p>
+                    </div>
+                  </a>
+
+                  <a
+                    href={BRAND.phoneHref}
+                    className="flex items-start gap-3 rounded-xl bg-white/10 p-3.5 transition hover:bg-white/15"
+                  >
+                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#FACC15]" />
+                    <div>
+                      <p className="text-xs font-bold text-[#FACC15] uppercase">
+                        Telephone (Click to Call)
+                      </p>
+                      <p className="text-base font-extrabold text-white">
+                        {BRAND.phoneDisplay}
+                      </p>
+                    </div>
+                  </a>
+
+                  <a
+                    href={BRAND.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3 rounded-xl bg-emerald-600/90 p-3.5 transition hover:bg-emerald-500"
+                  >
+                    <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-white" />
+                    <div>
+                      <p className="text-xs font-bold text-emerald-100 uppercase">
+                        Direct WhatsApp Chat
+                      </p>
+                      <p className="font-extrabold text-white">
+                        Message {BRAND.phoneDisplay} on WhatsApp
+                      </p>
+                    </div>
+                  </a>
+
+                  <a
+                    href={BRAND.emailHref}
+                    className="flex items-start gap-3 rounded-xl bg-white/10 p-3.5 transition hover:bg-white/15"
+                  >
+                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#FACC15]" />
+                    <div>
+                      <p className="text-xs font-bold text-[#FACC15] uppercase">
+                        Email Inquiries
+                      </p>
+                      <p className="font-semibold text-white">{BRAND.email}</p>
+                    </div>
+                  </a>
+
+                  <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 text-xs text-slate-200">
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#FACC15]" />
+                    <div>
+                      <p className="font-bold text-white">Business Hours</p>
+                      <p className="mt-0.5">{BRAND.hours}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-slate-200">
+                  <ShieldCheck className="h-4 w-4 text-[#FACC15]" />
+                  <span>{BRAND.licenseNote}</span>
+                </div>
+              </div>
+
+              {/* Google Map Embed */}
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                  Interactive Map — 1777 Dutch Broadway, Elmont, NY 11003
+                </div>
+                <iframe
+                  title="K&F STAR INC Office Location — 1777 Dutch Broadway, Elmont, NY 11003"
+                  src={BRAND.mapsEmbedSrc}
+                  className="h-72 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            </div>
+
+            {/* Detailed Estimate & Real Estate Inquiry Form */}
+            <div className="lg:col-span-7">
+              <LeadForm
+                sourcePage="/contact"
+                heading="Detailed Estimate & Real Estate Inquiry Form"
+                subheading="Fill out your project specs, property location, budget, and timeline. All submissions go directly to our leadership desk."
+                submitLabel="Submit Inquiry & Request Free Estimate"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
