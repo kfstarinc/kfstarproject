@@ -63,6 +63,7 @@ export default async function RootLayout({
         url: `${SITE_URL}/`,
         telephone: "+1-347-421-9125",
         email: BRAND.email,
+        sameAs: [BRAND.facebookHref],
         image:
           "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
         address: {

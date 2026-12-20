@@ -8,6 +8,9 @@ export const BRAND = {
     "https://wa.me/13474219125?text=Hello%20K%26F%20STAR%20INC%2C%20I%20would%20like%20to%20inquire%20about%20construction%20or%20real%20estate%20services.",
   email: "kfstarhomes@gmail.com",
   emailHref: "mailto:kfstarhomes@gmail.com",
+  facebookName: "K&F star homes",
+  facebookHref:
+    "https://www.facebook.com/people/KF-star-homes/100077302940148/?sfnsn=wa&mibextid=RUbZ1f",
   address: "1777 Dutch Broadway, Elmont, NY 11003",
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=1777+Dutch+Broadway+Elmont+NY+11003",

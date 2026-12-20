@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   Clock,
+  Facebook,
   Mail,
   MapPin,
   MessageCircle,
@@ -112,6 +113,23 @@ export default function ContactPage() {
                         Email Inquiries
                       </p>
                       <p className="font-semibold text-white">{BRAND.email}</p>
+                    </div>
+                  </a>
+
+                  <a
+                    href={BRAND.facebookHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3 rounded-xl bg-[#1877F2]/25 border border-[#1877F2]/40 p-3.5 transition hover:bg-[#1877F2]/40"
+                  >
+                    <Facebook className="mt-0.5 h-5 w-5 shrink-0 text-[#FACC15]" />
+                    <div>
+                      <p className="text-xs font-bold text-[#FACC15] uppercase">
+                        Facebook Page
+                      </p>
+                      <p className="font-extrabold text-white">
+                        {BRAND.facebookName}
+                      </p>
                     </div>
                   </a>
 

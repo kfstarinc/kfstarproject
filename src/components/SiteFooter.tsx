@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  Facebook,
   Mail,
   MapPin,
   MessageCircle,
@@ -125,6 +126,17 @@ export function SiteFooter() {
                 >
                   <Mail className="h-4 w-4 shrink-0 text-[#FACC15]" />
                   <span>{BRAND.email}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BRAND.facebookHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 font-semibold text-sky-300 transition hover:text-[#FACC15]"
+                >
+                  <Facebook className="h-4 w-4 shrink-0" />
+                  <span>Facebook: {BRAND.facebookName}</span>
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-xs text-slate-400">

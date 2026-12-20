@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   ChevronDown,
+  Facebook,
   Mail,
   MapPin,
   Menu,
@@ -74,6 +75,15 @@ export function SiteHeader() {
             >
               <Mail className="h-3.5 w-3.5 text-[#FACC15]" />
               <span>{BRAND.email}</span>
+            </a>
+            <a
+              href={BRAND.facebookHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 font-semibold text-sky-300 transition hover:text-[#FACC15] md:inline-flex"
+            >
+              <Facebook className="h-3.5 w-3.5" />
+              <span>{BRAND.facebookName}</span>
             </a>
           </div>
 
