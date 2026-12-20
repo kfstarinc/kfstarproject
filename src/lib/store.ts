@@ -2,8 +2,20 @@ import crypto from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 import { BRAND } from "./brand";
-import { SEED_LEADS, SEED_PROJECTS } from "./seed-data";
-import type { AlertSettings, Lead, LoginAlert, Project } from "./types";
+import {
+  SEED_FAQS,
+  SEED_LEADS,
+  SEED_PROJECTS,
+  SEED_REVIEWS,
+} from "./seed-data";
+import type {
+  AlertSettings,
+  FaqItem,
+  Lead,
+  LoginAlert,
+  Project,
+  Review,
+} from "./types";
 
 interface PendingOtp {
   email: string;
@@ -19,6 +31,8 @@ interface StoreData {
   loginAlerts?: LoginAlert[];
   projects: Project[];
   leads: Lead[];
+  reviews?: Review[];
+  faqs?: FaqItem[];
 }
 
 const DATA_DIR = path.join(process.cwd(), "data");
@@ -58,6 +72,8 @@ async function ensureStore(): Promise<StoreData> {
       loginAlerts: Array.isArray(parsed.loginAlerts) ? parsed.loginAlerts : [],
       projects: Array.isArray(parsed.projects) ? parsed.projects : SEED_PROJECTS,
       leads: Array.isArray(parsed.leads) ? parsed.leads : SEED_LEADS,
+      reviews: Array.isArray(parsed.reviews) ? parsed.reviews : SEED_REVIEWS,
+      faqs: Array.isArray(parsed.faqs) ? parsed.faqs : SEED_FAQS,
     };
     return data;
   } catch {
@@ -75,6 +91,8 @@ async function ensureStore(): Promise<StoreData> {
       loginAlerts: [],
       projects: SEED_PROJECTS,
       leads: SEED_LEADS,
+      reviews: SEED_REVIEWS,
+      faqs: SEED_FAQS,
     };
     await fs.writeFile(STORE_PATH, JSON.stringify(initial, null, 2), "utf-8");
     return initial;
@@ -386,6 +404,155 @@ export async function deleteLead(id: string): Promise<boolean> {
   const nextLeads = store.leads.filter((l) => l.id !== id);
   if (nextLeads.length === store.leads.length) return false;
   store.leads = nextLeads;
+  await writeStore(store);
+  return true;
+}
+
+/* ---------- Reviews CRUD ---------- */
+
+export async function getReviews(): Promise<Review[]> {
+  const store = await ensureStore();
+  const list = store.reviews || SEED_REVIEWS;
+  return [...list].sort((a, b) => {
+    if (a.featured !== b.featured) return a.featured ? -1 : 1;
+    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+  });
+}
+
+export async function getApprovedReviews(): Promise<Review[]> {
+  const all = await getReviews();
+  return all.filter((r) => r.status === "Approved");
+}
+
+export async function createReview(
+  input: Omit<Review, "id" | "createdAt">
+): Promise<Review> {
+  const store = await ensureStore();
+  const list = store.reviews || [...SEED_REVIEWS];
+  const review: Review = {
+    ...input,
+    rating: Math.max(1, Math.min(5, Math.round(Number(input.rating) || 5))),
+    id: `review-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    createdAt: new Date().toISOString(),
+  };
+  store.reviews = [review, ...list];
+  await writeStore(store);
+  return review;
+}
+
+export async function updateReview(
+  id: string,
+  updates: Partial<Omit<Review, "id" | "createdAt">>
+): Promise<Review | null> {
+  const store = await ensureStore();
+  const list = store.reviews || [...SEED_REVIEWS];
+  const idx = list.findIndex((r) => r.id === id);
+  if (idx === -1) return null;
+  const updated: Review = {
+    ...list[idx],
+    ...updates,
+    id,
+    rating:
+      updates.rating !== undefined
+        ? Math.max(1, Math.min(5, Math.round(Number(updates.rating) || 5)))
+        : list[idx].rating,
+  };
+  list[idx] = updated;
+  store.reviews = list;
+  await writeStore(store);
+  return updated;
+}
+
+export async function deleteReview(id: string): Promise<boolean> {
+  const store = await ensureStore();
+  const list = store.reviews || [...SEED_REVIEWS];
+  const next = list.filter((r) => r.id !== id);
+  if (next.length === list.length) return false;
+  store.reviews = next;
+  await writeStore(store);
+  return true;
+}
+
+/* ---------- FAQs CRUD ---------- */
+
+export async function getFaqs(): Promise<FaqItem[]> {
+  const store = await ensureStore();
+  const list = store.faqs || SEED_FAQS;
+  return [...list].sort((a, b) => a.displayOrder - b.displayOrder);
+}
+
+export async function getPublishedFaqs(): Promise<FaqItem[]> {
+  const all = await getFaqs();
+  return all.filter((f) => f.published);
+}
+
+export async function createFaq(
+  input: Omit<FaqItem, "id" | "updatedAt">
+): Promise<FaqItem> {
+  const store = await ensureStore();
+  const list = store.faqs || [...SEED_FAQS];
+  const maxOrder = list.reduce((max, item) => Math.max(max, item.displayOrder), 0);
+  const faq: FaqItem = {
+    ...input,
+    displayOrder: Number(input.displayOrder) || maxOrder + 1,
+    id: `faq-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    updatedAt: new Date().toISOString(),
+  };
+  store.faqs = [...list, faq].sort((a, b) => a.displayOrder - b.displayOrder);
+  await writeStore(store);
+  return faq;
+}
+
+export async function updateFaq(
+  id: string,
+  updates: Partial<Omit<FaqItem, "id">>
+): Promise<FaqItem | null> {
+  const store = await ensureStore();
+  const list = store.faqs || [...SEED_FAQS];
+  const idx = list.findIndex((f) => f.id === id);
+  if (idx === -1) return null;
+  list[idx] = {
+    ...list[idx],
+    ...updates,
+    id,
+    displayOrder:
+      updates.displayOrder !== undefined
+        ? Number(updates.displayOrder)
+        : list[idx].displayOrder,
+    updatedAt: new Date().toISOString(),
+  };
+  store.faqs = [...list].sort((a, b) => a.displayOrder - b.displayOrder);
+  await writeStore(store);
+  return store.faqs.find((f) => f.id === id) || null;
+}
+
+export async function reorderFaqs(orderedIds: string[]): Promise<FaqItem[]> {
+  const store = await ensureStore();
+  const list = store.faqs || [...SEED_FAQS];
+  const map = new Map(list.map((f) => [f.id, f]));
+  const reordered: FaqItem[] = [];
+  orderedIds.forEach((id, idx) => {
+    const found = map.get(id);
+    if (found) {
+      reordered.push({ ...found, displayOrder: idx + 1 });
+      map.delete(id);
+    }
+  });
+  let nextOrder = reordered.length + 1;
+  map.forEach((rest) => {
+    reordered.push({ ...rest, displayOrder: nextOrder++ });
+  });
+  store.faqs = reordered;
+  await writeStore(store);
+  return reordered;
+}
+
+export async function deleteFaq(id: string): Promise<boolean> {
+  const store = await ensureStore();
+  const list = store.faqs || [...SEED_FAQS];
+  const next = list.filter((f) => f.id !== id);
+  if (next.length === list.length) return false;
+  store.faqs = next.map((item, idx) => ({ ...item, displayOrder: idx + 1 }));
   await writeStore(store);
   return true;
 }

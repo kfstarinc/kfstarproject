@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Award,
@@ -11,11 +12,15 @@ import {
   MapPin,
   Phone,
   ShieldCheck,
-  Star,
 } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { SERVICES_DATA } from "@/lib/services-data";
-import { getProjects } from "@/lib/store";
+import {
+  getApprovedReviews,
+  getProjects,
+  getPublishedFaqs,
+} from "@/lib/store";
+import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 import {
   FeaturedProjectsCarousel,
   HeroSlider,
@@ -23,8 +28,15 @@ import {
 } from "@/components/HomeInteractiveSections";
 import { LeadForm } from "@/components/LeadForm";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { ServiceFaqAccordion } from "@/components/ServiceFaqAccordion";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://www.kfstarinc.com/",
+  },
+};
 
 const CREDENTIALS = [
   {
@@ -76,32 +88,12 @@ const PROCESS_STEPS = [
   },
 ];
 
-const CLIENT_REVIEWS = [
-  {
-    name: "Rashid & Nadia K.",
-    location: "Elmont, NY",
-    project: "Custom New Construction",
-    quote:
-      "K&F STAR INC built our 5-bedroom Colonial from an empty lot near Dutch Broadway. Their team handled every Town of Hempstead permit, kept the site spotless, and delivered finishes that exceeded our expectations.",
-  },
-  {
-    name: "Anthony M.",
-    location: "Valley Stream, NY",
-    project: "Second-Story Dormer & Kitchen",
-    quote:
-      "We thought about moving, but K&F STAR INC converted our cramped Cape into a full Colonial with a gorgeous waterfall kitchen. Our home value jumped dramatically and the craftsmanship is rock solid.",
-  },
-  {
-    name: "Sanjay & Meera P.",
-    location: "Jamaica Estates, Queens",
-    project: "Real Estate Buy + Gut Renovation",
-    quote:
-      "Having one company represent us on the purchase and immediately execute the full gut remodel saved us months and over $60k in guesswork. True professionals for Buy, Sell & Invest.",
-  },
-];
-
 export default async function HomePage() {
-  const projects = await getProjects();
+  const [projects, approvedReviews, publishedFaqs] = await Promise.all([
+    getProjects(),
+    getApprovedReviews(),
+    getPublishedFaqs(),
+  ]);
 
   return (
     <div>
@@ -301,71 +293,27 @@ export default async function HomePage() {
       <section className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealOnScroll>
-            <div className="flex flex-wrap items-center justify-between gap-6">
-              <div>
-                <span className="inline-block rounded-full bg-[#FACC15]/30 px-3.5 py-1 text-xs font-extrabold tracking-widest text-[#0F172A] uppercase">
-                  Verified Client Feedback
-                </span>
-                <h2 className="mt-2 font-serif-brand text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
-                  Trusted by Long Island &amp; NYC Homeowners
-                </h2>
-              </div>
-
-              {/* Google-style rating badge */}
-              <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-sm">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1E327C] font-extrabold text-[#FACC15]">
-                  G
-                </div>
-                <div>
-                  <div className="flex items-center gap-1">
-                    <span className="text-lg font-extrabold text-[#0F172A]">5.0</span>
-                    {[...Array(5)].map((_, idx) => (
-                      <Star
-                        key={idx}
-                        className="h-4 w-4 fill-[#FACC15] text-[#FACC15]"
-                      />
-                    ))}
-                  </div>
-                  <p className="text-xs font-medium text-slate-500">
-                    Google-Style Client Satisfaction Rating
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {CLIENT_REVIEWS.map((review) => (
-                <div
-                  key={review.name}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-                >
-                  <div>
-                    <div className="flex items-center gap-1">
-                      {[...Array(5)].map((_, idx) => (
-                        <Star
-                          key={idx}
-                          className="h-4 w-4 fill-[#FACC15] text-[#FACC15]"
-                        />
-                      ))}
-                    </div>
-                    <p className="mt-4 text-sm leading-relaxed text-slate-700">
-                      &ldquo;{review.quote}&rdquo;
-                    </p>
-                  </div>
-                  <div className="mt-6 border-t border-slate-100 pt-4">
-                    <p className="text-sm font-extrabold text-[#0F172A]">
-                      {review.name}
-                    </p>
-                    <p className="text-xs font-semibold text-[#1E327C]">
-                      {review.project} • {review.location}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ClientReviewsSection reviews={approvedReviews} />
           </RevealOnScroll>
         </div>
       </section>
+
+      {/* Compact FAQ Accordion */}
+      {publishedFaqs.length > 0 && (
+        <section className="bg-white py-12 border-t border-slate-200">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-6 text-center">
+              <span className="inline-block rounded-full bg-[#1E327C]/10 px-3 py-1 text-xs font-extrabold tracking-widest text-[#1E327C] uppercase">
+                Quick Answers
+              </span>
+              <h2 className="mt-2 font-serif-brand text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+                Permits, Timelines &amp; Real Estate + Build FAQ
+              </h2>
+            </div>
+            <ServiceFaqAccordion faqs={publishedFaqs} />
+          </div>
+        </section>
+      )}
 
       {/* 8. Quick Free Estimate Lead Form */}
       <section id="quick-estimate" className="bg-[#1E327C] py-16 text-white sm:py-20">

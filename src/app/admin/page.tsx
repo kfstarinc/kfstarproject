@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Owner Project & Lead Management Panel",
   description:
     "K&F STAR INC Owner Portal to add, edit, and manage construction projects, property listings, and customer estimate leads.",
+  robots: "noindex,nofollow",
 };
 
 export default function AdminPage() {

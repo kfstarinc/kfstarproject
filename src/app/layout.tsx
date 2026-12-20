@@ -4,8 +4,12 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingContactButtons } from "@/components/FloatingContactButtons";
 import { BRAND } from "@/lib/brand";
+import { getPublishedFaqs } from "@/lib/store";
+
+const SITE_URL = "https://www.kfstarinc.com";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${BRAND.name} | Custom Home Builders & Real Estate — Long Island & NYC`,
     template: `%s | ${BRAND.name}`,
@@ -21,21 +25,105 @@ export const metadata: Metadata = {
     "buy sell invest real estate Elmont NY",
     "Queens custom home builder",
   ],
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/`,
+    siteName: BRAND.name,
+    locale: "en_US",
+    title: `${BRAND.name} | Custom Home Builders & Real Estate — Long Island & NYC`,
+    description:
+      "Licensed & Insured Real Estate & Construction Company in Elmont, NY. Custom New Construction, Dormers, Gut Renovations, and Buy, Sell & Invest services across Long Island, NYC, Hudson Valley & Capital Region.",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
+        width: 1600,
+        height: 1067,
+        alt: "K&F STAR INC Custom Home Construction in Long Island & NYC",
+      },
+    ],
+  },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const publishedFaqs = await getPublishedFaqs();
+
+  const jsonLdSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["HomeAndConstructionBuilder", "RealEstateAgent"],
+        "@id": `${SITE_URL}/#organization`,
+        name: BRAND.name,
+        description:
+          "Licensed & Insured Custom Home Builder, General Contractor, and Full-Service Real Estate Company (BUY, SELL & INVEST) serving Long Island, NYC, Hudson Valley & Capital Region.",
+        url: `${SITE_URL}/`,
+        telephone: "+1-347-421-9125",
+        email: BRAND.email,
+        image:
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "1777 Dutch Broadway",
+          addressLocality: "Elmont",
+          addressRegion: "NY",
+          postalCode: "11003",
+          addressCountry: "US",
+        },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+            ],
+            opens: "08:00",
+            closes: "19:00",
+          },
+        ],
+        areaServed: BRAND.serviceAreas.map((area) => ({
+          "@type": "AdministrativeArea",
+          name: area,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        mainEntity: publishedFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
         />
       </head>
       <body className="flex min-h-screen flex-col bg-white text-[#0F172A] antialiased pb-16 md:pb-0">

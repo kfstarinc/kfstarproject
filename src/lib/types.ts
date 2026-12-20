@@ -103,3 +103,27 @@ export interface AlertSettings {
   webhookUrl?: string;
   alertsEnabled: boolean;
 }
+
+export type ReviewStatus = "Pending" | "Approved" | "Hidden";
+
+export interface Review {
+  id: string;
+  name: string;
+  location: string;
+  project: string;
+  rating: number;
+  quote: string;
+  status: ReviewStatus;
+  featured: boolean;
+  createdAt: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  category: string;
+  displayOrder: number;
+  published: boolean;
+  updatedAt: string;
+}

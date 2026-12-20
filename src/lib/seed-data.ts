@@ -1,4 +1,4 @@
-import type { Project, Lead } from "./types";
+import type { FaqItem, Lead, Project, Review } from "./types";
 
 export const SEED_PROJECTS: Project[] = [
   {
@@ -374,5 +374,79 @@ export const SEED_LEADS: Lead[] = [
     sourcePage: "/projects/queens-jamaica-estates-two-family",
     status: "Contacted",
     createdAt: "2026-12-02T09:45:00.000Z",
+  },
+];
+
+export const SEED_REVIEWS: Review[] = [
+  {
+    id: "review-rashid-nadia",
+    name: "Rashid & Nadia K.",
+    location: "Elmont, NY",
+    project: "Custom New Construction",
+    rating: 5,
+    quote:
+      "K&F STAR INC built our 5-bedroom Colonial from an empty lot near Dutch Broadway. Their team handled every Town of Hempstead permit, kept the site spotless, and delivered finishes that exceeded our expectations.",
+    status: "Approved",
+    featured: true,
+    createdAt: "2026-11-15T12:00:00.000Z",
+  },
+  {
+    id: "review-anthony-m",
+    name: "Anthony M.",
+    location: "Valley Stream, NY",
+    project: "Second-Story Dormer & Kitchen",
+    rating: 5,
+    quote:
+      "We thought about moving, but K&F STAR INC converted our cramped Cape into a full Colonial with a gorgeous waterfall kitchen. Our home value jumped dramatically and the craftsmanship is rock solid.",
+    status: "Approved",
+    featured: true,
+    createdAt: "2026-11-10T12:00:00.000Z",
+  },
+  {
+    id: "review-sanjay-meera",
+    name: "Sanjay & Meera P.",
+    location: "Jamaica Estates, Queens",
+    project: "Real Estate Buy + Gut Renovation",
+    rating: 5,
+    quote:
+      "Having one company represent us on the purchase and immediately execute the full gut remodel saved us months and over $60k in guesswork. True professionals for Buy, Sell & Invest.",
+    status: "Approved",
+    featured: true,
+    createdAt: "2026-11-05T12:00:00.000Z",
+  },
+];
+
+export const SEED_FAQS: FaqItem[] = [
+  {
+    id: "faq-permits-hempstead-dob",
+    question: "How long do Town of Hempstead and NYC DOB building permits take?",
+    answer:
+      "Our architects and expediters manage Town of Hempstead, Nassau/Suffolk Village, and NYC DOB filings from survey to final sign-off. Standard residential alteration and dormer permits typically clear in 4–8 weeks, while ground-up custom new construction or NYC DOB NB filings average 6–12 weeks depending on zoning or variance reviews.",
+    category: "Permits & Zoning",
+    displayOrder: 1,
+    published: true,
+    updatedAt: "2026-12-20T00:00:00.000Z",
+  },
+  {
+    id: "faq-realestate-and-build",
+    question:
+      "How does combining Real Estate (Buy, Sell & Invest) with Construction work in Nassau County & Queens?",
+    answer:
+      "Instead of coordinating separate brokers and contractors, our licensed real estate and construction teams evaluate properties together before you buy or list. You receive realistic renovation or new-build budgets before submitting an offer, faster post-closing mobilization, and high-ROI pre-sale upgrades.",
+    category: "Real Estate & Build",
+    displayOrder: 2,
+    published: true,
+    updatedAt: "2026-12-20T00:00:00.000Z",
+  },
+  {
+    id: "faq-construction-timelines",
+    question:
+      "What are your typical timelines for custom homes, dormers, and kitchen/bath remodels?",
+    answer:
+      "Ground-up custom new home construction typically completes in 8–12 months from lot prep to Certificate of Occupancy. Second-story dormers and full gut renovations average 3.5–6 months, and kitchen, bathroom & basement finishing projects complete in 3–10 weeks.",
+    category: "Construction Timelines",
+    displayOrder: 3,
+    published: true,
+    updatedAt: "2026-12-20T00:00:00.000Z",
   },
 ];
