@@ -25,6 +25,19 @@ export const metadata: Metadata = {
     "buy sell invest real estate Elmont NY",
     "Queens custom home builder",
   ],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon-144x144.png", type: "image/png", sizes: "144x144" },
+      { url: "/icon-512x512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: [{ url: "/favicon.ico" }],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   openGraph: {
     type: "website",
     url: `${SITE_URL}/`,
@@ -35,12 +48,20 @@ export const metadata: Metadata = {
       "Licensed & Insured Real Estate & Construction Company in Elmont, NY. Custom New Construction, Dormers, Gut Renovations, and Buy, Sell & Invest services across Long Island, NYC, Hudson Valley & Capital Region.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
-        width: 1600,
-        height: 1067,
-        alt: "K&F STAR INC Custom Home Construction in Long Island & NYC",
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "K&F STAR INC — Real Estate / Construction Company (BUY, SELL & INVEST)",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND.name} | Custom Home Builders & Real Estate — Long Island & NYC`,
+    description:
+      "Licensed & Insured Real Estate & Construction Company in Elmont, NY. BUY, SELL & INVEST across Long Island, NYC, Hudson Valley & Capital Region.",
+    images: [`${SITE_URL}/og-image.png`],
   },
 };
 
@@ -64,8 +85,13 @@ export default async function RootLayout({
         telephone: "+1-347-421-9125",
         email: BRAND.email,
         sameAs: [BRAND.facebookHref],
-        image:
-          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/logo.png`,
+          width: 512,
+          height: 512,
+        },
+        image: `${SITE_URL}/og-image.png`,
         address: {
           "@type": "PostalAddress",
           streetAddress: "1777 Dutch Broadway",
