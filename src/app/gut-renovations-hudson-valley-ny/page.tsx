@@ -35,7 +35,10 @@ const CONFIG: SeoLandingConfig = {
 };
 
 export const metadata: Metadata = {
-  title: "Gut Renovations in Orange & Dutchess County, Hudson Valley NY | K&F STAR INC",
+  title: {
+    absolute:
+      "Gut Renovations in Orange & Dutchess County, NY | K&F STAR INC",
+  },
   description:
     "Full gut renovations, custom kitchens, bathrooms, and home remodeling across Orange County and Dutchess County in Hudson Valley, NY by K&F STAR INC.",
   alternates: {

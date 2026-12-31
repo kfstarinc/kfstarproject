@@ -28,11 +28,34 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) {
-    return { title: "Service Not Found" };
+    return { title: { absolute: "Service Not Found | K&F STAR INC" } };
   }
+  const title = `${service.title} in Elmont & Long Island, NY | K&F STAR INC`;
+  const canonical = `https://www.kfstarinc.com/services/${service.slug}`;
   return {
-    title: `${service.title} | Long Island & NYC`,
+    title: { absolute: title },
     description: service.tagline,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      url: canonical,
+      title,
+      description: service.tagline,
+      images: [
+        {
+          url: service.heroImage,
+          width: 1600,
+          height: 1067,
+          alt: `${service.title} — K&F STAR INC`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: service.tagline,
+      images: [service.heroImage],
+    },
   };
 }
 

@@ -35,7 +35,9 @@ const CONFIG: SeoLandingConfig = {
 };
 
 export const metadata: Metadata = {
-  title: "Two-Family Investment Builds in Queens & NYC | K&F STAR INC",
+  title: {
+    absolute: "Two-Family Investment Builds in Queens & NYC, NY | K&F STAR INC",
+  },
   description:
     "NYC DOB-compliant two-family new construction, multi-family renovations, and real estate investment opportunities in Jamaica Estates, Queens & NYC.",
   alternates: {

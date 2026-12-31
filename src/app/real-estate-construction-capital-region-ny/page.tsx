@@ -35,8 +35,10 @@ const CONFIG: SeoLandingConfig = {
 };
 
 export const metadata: Metadata = {
-  title:
-    "Real Estate & Construction in Albany, Saratoga & Schenectady Counties | K&F STAR INC",
+  title: {
+    absolute:
+      "Real Estate & Construction in Albany, Saratoga & Schenectady, NY | K&F STAR INC",
+  },
   description:
     "Buy, Sell & Invest real estate and custom home construction services across Albany County, Saratoga County, and Schenectady County, NY with K&F STAR INC.",
   alternates: {

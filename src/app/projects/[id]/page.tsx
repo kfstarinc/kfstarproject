@@ -28,10 +28,38 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const project = await getProjectById(id);
-  if (!project) return { title: "Project Not Found" };
+  if (!project) return { title: { absolute: "Project Not Found | K&F STAR INC" } };
+  const title = `${project.title} in ${project.location} | K&F STAR INC`;
+  const description = project.summary || project.description;
+  const canonical = `https://www.kfstarinc.com/projects/${project.id}`;
+  const ogImg = project.coverImage.startsWith("http")
+    ? project.coverImage
+    : "https://www.kfstarinc.com/og-image.png";
+
   return {
-    title: `${project.title} — ${project.location}`,
-    description: project.summary || project.description,
+    title: { absolute: title },
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "article",
+      url: canonical,
+      title,
+      description,
+      images: [
+        {
+          url: ogImg,
+          width: 1600,
+          height: 1067,
+          alt: `${project.title} — ${project.category} in ${project.location}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImg],
+    },
   };
 }
 
@@ -107,6 +135,8 @@ export default async function ProjectDetailPage({
             <ProjectGalleryLightbox
               images={project.gallery}
               title={project.title}
+              location={project.location}
+              category={project.category}
             />
 
             {/* Quick Property Specs Bar */}

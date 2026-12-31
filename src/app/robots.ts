@@ -16,7 +16,7 @@ export default function robots(): MetadataRoute.Robots {
           "/logo.png",
           "/og-image.png",
         ],
-        disallow: ["/admin", "/api/"],
+        disallow: ["/owner-portal", "/admin", "/api/"],
       },
       {
         userAgent: "Googlebot",
@@ -31,14 +31,15 @@ export default function robots(): MetadataRoute.Robots {
           "/logo.png",
           "/og-image.png",
         ],
-        disallow: ["/admin", "/api/"],
+        disallow: ["/owner-portal", "/admin", "/api/"],
       },
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/api/"],
+        disallow: ["/owner-portal", "/admin", "/api/"],
       },
     ],
+    sitemap: "https://www.kfstarinc.com/sitemap.xml",
     host: "https://www.kfstarinc.com",
   };
 }

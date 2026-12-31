@@ -33,8 +33,30 @@ import { ServiceFaqAccordion } from "@/components/ServiceFaqAccordion";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  title: {
+    absolute:
+      "Custom Home Builders & Real Estate in Elmont & Long Island, NY | K&F STAR INC",
+  },
+  description:
+    "K&F STAR INC — Licensed & Insured Real Estate & Construction Company in Elmont, NY. Custom New Construction, Dormers, Gut Renovations, Kitchens & Baths, and Buy, Sell & Invest Real Estate across Long Island & NYC.",
   alternates: {
     canonical: "https://www.kfstarinc.com/",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://www.kfstarinc.com/",
+    title:
+      "Custom Home Builders & Real Estate in Elmont & Long Island, NY | K&F STAR INC",
+    description:
+      "Licensed & Insured Custom Home Builder & Real Estate Company (BUY, SELL & INVEST) serving Elmont, Nassau, Suffolk, Queens, Hudson Valley & Capital Region, NY.",
+    images: [
+      {
+        url: "https://www.kfstarinc.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "K&F STAR INC — Real Estate / Construction Company",
+      },
+    ],
   },
 };
 
@@ -205,21 +227,24 @@ export default async function HomePage() {
                 <div className="group overflow-hidden rounded-2xl border border-white/10">
                   <img
                     src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
-                    alt="Custom Long Island interior design"
+                    alt="Custom Long Island interior design by K&F STAR INC"
+                    loading="lazy"
                     className="h-56 w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 </div>
                 <div className="group mt-6 overflow-hidden rounded-2xl border border-white/10">
                   <img
                     src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80"
-                    alt="Architectural planning and blueprints"
+                    alt="Architectural planning and blueprints for Nassau County & NYC builds"
+                    loading="lazy"
                     className="h-56 w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 </div>
                 <div className="group overflow-hidden rounded-2xl border border-white/10">
                   <img
                     src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=900&q=80"
-                    alt="Custom kitchen remodeling"
+                    alt="Custom kitchen remodeling in Long Island, NY"
+                    loading="lazy"
                     className="h-56 w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 </div>

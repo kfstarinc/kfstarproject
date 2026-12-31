@@ -24,7 +24,8 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="relative h-60 w-full overflow-hidden bg-slate-100">
         <img
           src={project.coverImage}
-          alt={project.title}
+          alt={`${project.title} — ${project.category} in ${project.location} (${project.status})`}
+          loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-[#0F172A]/20 to-transparent" />

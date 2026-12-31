@@ -35,7 +35,9 @@ const CONFIG: SeoLandingConfig = {
 };
 
 export const metadata: Metadata = {
-  title: "Dormer Contractors in Valley Stream & Elmont, NY | K&F STAR INC",
+  title: {
+    absolute: "Dormer Contractors in Valley Stream & Elmont, NY | K&F STAR INC",
+  },
   description:
     "Second-story dormers, Cape-to-Colonial conversions, and rear home extensions in Valley Stream, Elmont & Franklin Square, NY. Licensed, insured, and Town of Hempstead permit ready.",
   alternates: {

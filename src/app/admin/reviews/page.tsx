@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { AdminDashboardClient } from "@/components/AdminDashboardClient";
 
 export const metadata: Metadata = {
-  title: "Owner Portal — Reviews Management",
+  title: { absolute: "Owner Portal — Reviews Management | K&F STAR INC" },
   description: "K&F STAR INC Owner Portal client reviews management.",
-  robots: "noindex,nofollow",
+  robots: { index: false, follow: false },
 };
 
 export default function AdminReviewsPage() {

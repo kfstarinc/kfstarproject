@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { AdminDashboardClient } from "@/components/AdminDashboardClient";
 
 export const metadata: Metadata = {
-  title: "Owner Portal — FAQs & Quick Answers Management",
+  title: { absolute: "Owner Portal — FAQs & Quick Answers Management | K&F STAR INC" },
   description: "K&F STAR INC Owner Portal FAQ & Quick Answers management.",
-  robots: "noindex,nofollow",
+  robots: { index: false, follow: false },
 };
 
 export default function AdminFaqsPage() {

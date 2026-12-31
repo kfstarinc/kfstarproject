@@ -35,7 +35,7 @@ const CONFIG: SeoLandingConfig = {
 };
 
 export const metadata: Metadata = {
-  title: "Custom Home Builders in Nassau County, NY | K&F STAR INC",
+  title: { absolute: "Custom Home Builders in Nassau County, NY | K&F STAR INC" },
   description:
     "Licensed & insured custom home builders in Nassau County, NY. Ground-up new construction, Town of Hempstead permits, and turnkey builds in Elmont, Garden City, Valley Stream & Franklin Square.",
   alternates: {

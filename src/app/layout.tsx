@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingContactButtons } from "@/components/FloatingContactButtons";
 import { BRAND } from "@/lib/brand";
-import { getPublishedFaqs } from "@/lib/store";
+import { getApprovedReviews, getPublishedFaqs } from "@/lib/store";
 
 const SITE_URL = "https://www.kfstarinc.com";
 
@@ -70,56 +70,99 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const publishedFaqs = await getPublishedFaqs();
+  const [publishedFaqs, approvedReviews] = await Promise.all([
+    getPublishedFaqs(),
+    getApprovedReviews(),
+  ]);
+
+  const approvedCount = approvedReviews.length;
+  const averageRating =
+    approvedCount > 0
+      ? Number(
+          (
+            approvedReviews.reduce(
+              (sum, rev) => sum + (Number(rev.rating) || 5),
+              0
+            ) / approvedCount
+          ).toFixed(1)
+        )
+      : null;
+
+  const organizationNode: Record<string, unknown> = {
+    "@type": ["HomeAndConstructionBuilder", "RealEstateAgent"],
+    "@id": `${SITE_URL}/#organization`,
+    name: BRAND.name,
+    description:
+      "Licensed & Insured Custom Home Builder, General Contractor, and Full-Service Real Estate Company (BUY, SELL & INVEST) serving Long Island, NYC, Hudson Valley & Capital Region.",
+    url: `${SITE_URL}/`,
+    telephone: "+1-347-421-9125",
+    email: BRAND.email,
+    sameAs: [BRAND.facebookHref],
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/logo.png`,
+      width: 512,
+      height: 512,
+    },
+    image: `${SITE_URL}/og-image.png`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "1777 Dutch Broadway",
+      addressLocality: "Elmont",
+      addressRegion: "NY",
+      postalCode: "11003",
+      addressCountry: "US",
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "08:00",
+        closes: "19:00",
+      },
+    ],
+    areaServed: BRAND.serviceAreas.map((area) => ({
+      "@type": "AdministrativeArea",
+      name: area,
+    })),
+  };
+
+  if (approvedCount > 0 && averageRating !== null) {
+    organizationNode.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: averageRating,
+      reviewCount: approvedCount,
+      bestRating: 5,
+      worstRating: 1,
+    };
+    organizationNode.review = approvedReviews.map((rev) => ({
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: rev.name,
+      },
+      datePublished: rev.createdAt,
+      reviewBody: rev.quote,
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: rev.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+    }));
+  }
 
   const jsonLdSchema = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": ["HomeAndConstructionBuilder", "RealEstateAgent"],
-        "@id": `${SITE_URL}/#organization`,
-        name: BRAND.name,
-        description:
-          "Licensed & Insured Custom Home Builder, General Contractor, and Full-Service Real Estate Company (BUY, SELL & INVEST) serving Long Island, NYC, Hudson Valley & Capital Region.",
-        url: `${SITE_URL}/`,
-        telephone: "+1-347-421-9125",
-        email: BRAND.email,
-        sameAs: [BRAND.facebookHref],
-        logo: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}/logo.png`,
-          width: 512,
-          height: 512,
-        },
-        image: `${SITE_URL}/og-image.png`,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "1777 Dutch Broadway",
-          addressLocality: "Elmont",
-          addressRegion: "NY",
-          postalCode: "11003",
-          addressCountry: "US",
-        },
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-            ],
-            opens: "08:00",
-            closes: "19:00",
-          },
-        ],
-        areaServed: BRAND.serviceAreas.map((area) => ({
-          "@type": "AdministrativeArea",
-          name: area,
-        })),
-      },
+      organizationNode,
       {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/#faq`,

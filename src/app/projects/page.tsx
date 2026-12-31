@@ -8,9 +8,31 @@ import { ProjectsPortfolioClient } from "@/components/ProjectsPortfolioClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Projects & Properties Portfolio — New Construction, Renovations & For Sale",
+  title: {
+    absolute:
+      "Projects & Properties Portfolio in Long Island & NYC, NY | K&F STAR INC",
+  },
   description:
     "Browse K&F STAR INC custom home builds, second-story dormers, gut renovations, and properties for sale across Elmont, Valley Stream, Garden City, Franklin Square, and Queens.",
+  alternates: {
+    canonical: "https://www.kfstarinc.com/projects",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://www.kfstarinc.com/projects",
+    title:
+      "Projects & Properties Portfolio in Long Island & NYC, NY | K&F STAR INC",
+    description:
+      "Explore completed custom builds, active construction sites, home renovations, and turnkey properties for sale across Long Island & NYC.",
+    images: [
+      {
+        url: "https://www.kfstarinc.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "K&F STAR INC Projects & Properties Portfolio",
+      },
+    ],
+  },
 };
 
 export default async function ProjectsPage() {

@@ -12,9 +12,29 @@ import { BRAND } from "@/lib/brand";
 import { LeadForm } from "@/components/LeadForm";
 
 export const metadata: Metadata = {
-  title: "Contact & Free Estimate — 1777 Dutch Broadway, Elmont, NY 11003",
+  title: {
+    absolute: "Contact & Free Estimate in Elmont, NY | K&F STAR INC",
+  },
   description:
     "Contact K&F STAR INC for a free custom home construction estimate, remodeling quote, or real estate buying, selling & investment consultation in Elmont, Long Island & NYC. Call +1.347.421.9125.",
+  alternates: {
+    canonical: "https://www.kfstarinc.com/contact",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://www.kfstarinc.com/contact",
+    title: "Contact & Free Estimate in Elmont, NY | K&F STAR INC",
+    description:
+      "Request a free construction estimate or real estate consultation from K&F STAR INC at 1777 Dutch Broadway, Elmont, NY 11003.",
+    images: [
+      {
+        url: "https://www.kfstarinc.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Contact K&F STAR INC in Elmont, NY",
+      },
+    ],
+  },
 };
 
 export default function ContactPage() {

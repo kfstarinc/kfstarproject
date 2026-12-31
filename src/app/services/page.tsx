@@ -6,9 +6,31 @@ import { SERVICES_DATA } from "@/lib/services-data";
 import { LeadForm } from "@/components/LeadForm";
 
 export const metadata: Metadata = {
-  title: "Services Hub — Custom Construction & Real Estate (Buy, Sell & Invest)",
+  title: {
+    absolute:
+      "Construction & Real Estate Services in Elmont & Long Island, NY | K&F STAR INC",
+  },
   description:
     "Explore K&F STAR INC services: New Custom Home Construction, Second-Story Dormers & Extensions, Gut Renovations, Kitchen/Bath/Basement Finishing, Real Estate Buy & Sell, and Property Investment across Long Island & NYC.",
+  alternates: {
+    canonical: "https://www.kfstarinc.com/services",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://www.kfstarinc.com/services",
+    title:
+      "Construction & Real Estate Services in Elmont & Long Island, NY | K&F STAR INC",
+    description:
+      "Full-service general contracting, custom home building, remodeling, and BUY, SELL & INVEST real estate in Long Island & NYC.",
+    images: [
+      {
+        url: "https://www.kfstarinc.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "K&F STAR INC Services Hub",
+      },
+    ],
+  },
 };
 
 export default function ServicesHubPage() {
@@ -64,7 +86,8 @@ export default function ServicesHubPage() {
                 <div className="relative h-56 overflow-hidden">
                   <img
                     src={service.heroImage}
-                    alt={service.title}
+                    alt={`${service.title} in Long Island & NYC — K&F STAR INC`}
+                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-transparent to-transparent" />
@@ -139,7 +162,8 @@ export default function ServicesHubPage() {
                 <div className="relative h-56 overflow-hidden">
                   <img
                     src={service.heroImage}
-                    alt={service.title}
+                    alt={`${service.title} in Long Island & NYC — K&F STAR INC`}
+                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-transparent to-transparent" />

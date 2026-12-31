@@ -6,13 +6,22 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 export function ProjectGalleryLightbox({
   images,
   title,
+  location,
+  category,
 }: {
   images: string[];
   title: string;
+  location?: string;
+  category?: string;
 }) {
   const safeImages = images.length > 0 ? images : [];
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  const descriptor = [category, location ? `in ${location}` : ""]
+    .filter(Boolean)
+    .join(" ");
+  const altPrefix = descriptor ? `${title} — ${descriptor}` : title;
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -39,7 +48,7 @@ export function ProjectGalleryLightbox({
       <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-lg">
         <img
           src={safeImages[selectedIndex]}
-          alt={`${title} — Photo ${selectedIndex + 1}`}
+          alt={`${altPrefix} — Photo ${selectedIndex + 1} of ${safeImages.length}`}
           onClick={() => setLightboxOpen(true)}
           className="h-[340px] w-full cursor-zoom-in object-cover sm:h-[460px]"
         />
@@ -96,7 +105,8 @@ export function ProjectGalleryLightbox({
             >
               <img
                 src={img}
-                alt={`${title} thumbnail ${idx + 1}`}
+                alt={`${altPrefix} — Gallery thumbnail ${idx + 1}`}
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
             </button>
@@ -138,7 +148,7 @@ export function ProjectGalleryLightbox({
           <div className="max-h-[85vh] max-w-5xl text-center">
             <img
               src={safeImages[selectedIndex]}
-              alt={`${title} — View ${selectedIndex + 1}`}
+              alt={`${altPrefix} — Fullscreen View ${selectedIndex + 1}`}
               className="mx-auto max-h-[78vh] rounded-xl object-contain shadow-2xl"
             />
             <p className="mt-3 text-xs font-semibold text-slate-300">

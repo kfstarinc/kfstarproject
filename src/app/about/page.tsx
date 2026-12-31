@@ -16,9 +16,31 @@ import {
 import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "About Us — Custom Home Builders & Real Estate Specialists",
+  title: {
+    absolute:
+      "About Our Builders & Real Estate Team in Elmont, NY | K&F STAR INC",
+  },
   description:
-    "Learn about K&F STAR INC in Elmont, NY: our leadership vision, quality construction standards, NY licensing & insurance, and how combining Construction + Real Estate (Buy, Sell & Invest) maximizes property value across Nassau, Suffolk & Queens.",
+    "Learn about K&F STAR INC in Elmont, NY: our leadership vision, quality construction standards, NY licensing & insurance, and how combining Construction + Real Estate (Buy, Sell & Invest) maximizes property value across Long Island & NYC.",
+  alternates: {
+    canonical: "https://www.kfstarinc.com/about",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://www.kfstarinc.com/about",
+    title:
+      "About Our Builders & Real Estate Team in Elmont, NY | K&F STAR INC",
+    description:
+      "Licensed & insured custom home construction and real estate brokerage under one roof in Elmont, NY.",
+    images: [
+      {
+        url: "https://www.kfstarinc.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "About K&F STAR INC in Elmont, NY",
+      },
+    ],
+  },
 };
 
 export default function AboutPage() {
@@ -104,7 +126,8 @@ export default function AboutPage() {
               <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-2xl">
                 <img
                   src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80"
-                  alt="K&F STAR INC construction leadership and site supervision"
+                  alt="K&F STAR INC construction leadership and site supervision in Elmont, NY"
+                  loading="lazy"
                   className="h-[420px] w-full object-cover"
                 />
               </div>
@@ -197,9 +220,9 @@ export default function AboutPage() {
                 <ShieldCheck className="h-4 w-4" />
                 <span>Licensing &amp; Insurance Commitment</span>
               </div>
-              <h3 className="mt-4 font-serif-brand text-2xl font-extrabold sm:text-3xl">
+              <h2 className="mt-4 font-serif-brand text-2xl font-extrabold sm:text-3xl">
                 Protected From Groundbreaking to Certificate of Occupancy
-              </h3>
+              </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-200">
                 Every K&amp;F STAR INC project operates with strict municipal compliance
                 and comprehensive coverage to safeguard homeowners, neighbors, and
@@ -226,9 +249,9 @@ export default function AboutPage() {
                 <HardHat className="h-4 w-4" />
                 <span>Material &amp; Quality Standards</span>
               </div>
-              <h3 className="mt-4 font-serif-brand text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+              <h2 className="mt-4 font-serif-brand text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
                 Built Behind the Walls—Not Just on the Surface
-              </h3>
+              </h2>
               <ul className="mt-6 space-y-4 text-sm text-slate-700">
                 {[
                   {
@@ -273,9 +296,9 @@ export default function AboutPage() {
                 <MapPin className="h-4 w-4" />
                 <span>{BRAND.address}</span>
               </p>
-              <h3 className="mt-2 font-serif-brand text-2xl font-extrabold">
+              <h2 className="mt-2 font-serif-brand text-2xl font-extrabold">
                 Let&apos;s Discuss Your Construction or Real Estate Plan
-              </h3>
+              </h2>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link

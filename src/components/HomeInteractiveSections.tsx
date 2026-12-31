@@ -68,7 +68,8 @@ export function HeroSlider() {
         >
           <img
             src={slide.image}
-            alt={slide.caption}
+            alt={`${slide.caption} — K&F STAR INC`}
+            loading={index === 0 ? "eager" : "lazy"}
             className={`h-full w-full object-cover object-center ${
               index === activeSlide ? "animate-ken-burns" : "scale-105"
             }`}
@@ -255,7 +256,8 @@ export function FeaturedProjectsCarousel({ projects }: { projects: Project[] }) 
             <div className="relative h-60 overflow-hidden bg-slate-100">
               <img
                 src={project.coverImage}
-                alt={project.title}
+                alt={`${project.title} — ${project.category} in ${project.location} (${project.status})`}
+                loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-transparent to-transparent" />
