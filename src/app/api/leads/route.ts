@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createLead, getLeads, verifyAdminRequest } from "@/lib/store";
+import { dispatchLeadNotification } from "@/lib/mailer";
+import {
+  createLead,
+  getAlertSettings,
+  getLeads,
+  verifyAdminRequest,
+} from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +53,17 @@ export async function POST(req: NextRequest) {
       sourcePage: String(body.sourcePage || "/").trim(),
     });
 
-    return NextResponse.json({ lead }, { status: 201 });
+    const settings = await getAlertSettings();
+    const emailNotify = await dispatchLeadNotification({ lead, settings });
+
+    return NextResponse.json(
+      {
+        lead,
+        emailAlertSent: emailNotify.sent,
+        emailAlertNote: emailNotify.note,
+      },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("POST /api/leads error:", error);
     return NextResponse.json(

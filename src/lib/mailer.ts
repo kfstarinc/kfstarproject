@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import type { AlertSettings, LoginAlert } from "./types";
+import type { AlertSettings, Lead, LoginAlert } from "./types";
 
 interface SendEmailResult {
   sent: boolean;
@@ -59,12 +59,16 @@ export async function sendOwnerEmail({
   text,
   html,
   settings,
+  fromName = "K&F STAR INC Security",
+  replyTo,
 }: {
   to: string;
   subject: string;
   text: string;
   html: string;
   settings: AlertSettings;
+  fromName?: string;
+  replyTo?: string;
 }): Promise<SendEmailResult> {
   const config = createTransporter(settings);
   if (!config) {
@@ -76,8 +80,9 @@ export async function sendOwnerEmail({
 
   try {
     await config.transporter.sendMail({
-      from: `"K&F STAR INC Security" <${config.from}>`,
+      from: `"${fromName}" <${config.from}>`,
       to,
+      replyTo,
       subject,
       text,
       html,
@@ -162,4 +167,106 @@ export async function dispatchLoginAlert({
   if (emailRes.sent) return `Email Alert Sent to ${settings.ownerEmail}`;
   if (webhookSent) return "Webhook Alert Sent";
   return `Email Not Sent (${emailRes.error || "SMTP error"})`;
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export async function dispatchLeadNotification({
+  lead,
+  settings,
+}: {
+  lead: Lead;
+  settings: AlertSettings;
+}): Promise<{ sent: boolean; note: string }> {
+  const formattedTime = new Date(lead.createdAt).toLocaleString("en-US", {
+    dateStyle: "medium",
+    timeStyle: "medium",
+  });
+
+  const subject = `[K&F STAR INC] New Free Estimate Request: ${lead.name} (${lead.serviceType})`;
+  const text = [
+    "New Free Estimate / Customer Inquiry Submitted",
+    `Time: ${formattedTime}`,
+    `Name: ${lead.name}`,
+    `Phone: ${lead.phone}`,
+    `Email: ${lead.email}`,
+    `Service: ${lead.serviceType}`,
+    `Property Location: ${lead.propertyLocation}`,
+    `Estimated Budget: ${lead.budget}`,
+    `Timeline: ${lead.timeline}`,
+    lead.projectTitle ? `Project Reference: ${lead.projectTitle}` : null,
+    `Source Page: ${lead.sourcePage}`,
+    `Message: ${lead.message || "(No additional message)"}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+      <div style="background: #1E327C; color: #FFFFFF; padding: 18px 24px;">
+        <h2 style="margin: 0; font-size: 18px; color: #FACC15;">K&amp;F STAR INC — New Free Estimate Request</h2>
+        <p style="margin: 4px 0 0; font-size: 12px; color: #e2e8f0;">Submitted ${escapeHtml(formattedTime)} from ${escapeHtml(lead.sourcePage)}</p>
+      </div>
+      <div style="padding: 20px 24px; color: #0F172A; font-size: 14px; line-height: 1.6;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <tr><td style="padding: 6px 0; color: #64748b; width: 150px;">Client Name:</td><td style="padding: 6px 0; font-weight: bold;">${escapeHtml(lead.name)}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;">Phone / WhatsApp:</td><td style="padding: 6px 0; font-weight: bold;"><a href="tel:${escapeHtml(lead.phone)}" style="color: #1E327C;">${escapeHtml(lead.phone)}</a></td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;">Email:</td><td style="padding: 6px 0;"><a href="mailto:${escapeHtml(lead.email)}" style="color: #1E327C;">${escapeHtml(lead.email)}</a></td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;">Service Type:</td><td style="padding: 6px 0; font-weight: bold;">${escapeHtml(lead.serviceType)}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;">Property Location:</td><td style="padding: 6px 0;">${escapeHtml(lead.propertyLocation)}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;">Estimated Budget:</td><td style="padding: 6px 0;">${escapeHtml(lead.budget)}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;">Desired Timeline:</td><td style="padding: 6px 0;">${escapeHtml(lead.timeline)}</td></tr>
+          ${
+            lead.projectTitle
+              ? `<tr><td style="padding: 6px 0; color: #64748b;">Project Reference:</td><td style="padding: 6px 0; font-weight: bold;">${escapeHtml(lead.projectTitle)}</td></tr>`
+              : ""
+          }
+        </table>
+        <div style="margin-top: 16px; padding: 14px; background: #F8FAFC; border-left: 4px solid #FACC15; border-radius: 6px;">
+          <strong style="display: block; font-size: 12px; text-transform: uppercase; color: #1E327C; margin-bottom: 4px;">Customer Message</strong>
+          <span>${escapeHtml(lead.message || "No additional details provided.")}</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const emailRes = await sendOwnerEmail({
+    to: settings.ownerEmail,
+    subject,
+    text,
+    html,
+    settings,
+    fromName: "K&F STAR INC Website",
+    replyTo: lead.email,
+  });
+
+  if (settings.webhookUrl && settings.webhookUrl.trim()) {
+    try {
+      await fetch(settings.webhookUrl.trim(), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: `📩 **New Free Estimate Request**\n• Name: ${lead.name}\n• Phone: ${lead.phone}\n• Email: ${lead.email}\n• Service: ${lead.serviceType}\n• Location: ${lead.propertyLocation}\n• Budget: ${lead.budget}`,
+          text,
+          lead,
+        }),
+      });
+    } catch {
+      // Ignore webhook delivery failures
+    }
+  }
+
+  return {
+    sent: emailRes.sent,
+    note: emailRes.sent
+      ? `Estimate update emailed to ${settings.ownerEmail}`
+      : emailRes.error || "Email not configured",
+  };
 }
